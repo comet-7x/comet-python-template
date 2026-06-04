@@ -50,6 +50,7 @@ select = [
     "C4",   # flake8-comprehensions
     "SIM",  # flake8-simplify
     "ASYNC",# flake8-async(异步陷阱,你用得上)
+    "S",    # flake8-bandit(安全检查,替代单独的 bandit)
     "RUF",  # Ruff 专有规则
 ]
 ignore = [
@@ -92,3 +93,18 @@ exclude_lines = [
     "if TYPE_CHECKING:",
     "raise NotImplementedError",
 ]
+
+# ----------------------------------------------------------------------
+# Commitizen:Conventional Commits + 版本管理
+# ----------------------------------------------------------------------
+[tool.commitizen]
+name = "cz_conventional_commits"
+version = "0.1.0"
+tag_format = "v$version"
+version_files = [
+    "pyproject.toml:version",
+    "src/comet_project/__init__.py:__version__",
+]
+update_changelog_on_bump = true          # bump 时自动更新 CHANGELOG.md
+major_version_zero = true                # 0.x 阶段:破坏性变更走 minor 而非升到 1.0
+bump_message = "bump: $current_version → $new_version [skip ci]"  # [skip ci] 防 release 自触发

@@ -43,3 +43,17 @@ mv src/comet_project "src/${NEW}"
 - **类型**:`pyright` standard 模式,带 `py.typed`,鼓励完整标注。
 - **测试**:`pytest`,`asyncio_mode = "auto"`,`async def test_*` 直接生效。
 - **CI**:push / PR 到 main、develop 触发,跑 lint + 类型 + 多版本测试。
+- **Release**:合入 `feat`/`fix` 到 main 后,`release.yml` 自动算版本号、更新 `CHANGELOG.md`、打 tag、发 GitHub Release。无需手动打 tag;不想自动可删掉 workflow 里的 `push` 触发,只保留手动 `workflow_dispatch`。
+
+## 提交规范
+
+启用 commitizen 后,提交信息须符合 Conventional Commits:
+
+| 前缀 | 含义 | 版本影响(0.x) |
+|------|------|------|
+| `feat:` | 新功能 | minor +1 |
+| `fix:` | 修复 | patch +1 |
+| `feat!:` / `BREAKING CHANGE` | 破坏性变更 | minor +1(0.x 阶段不升 1.0) |
+| `docs:` `chore:` `refactor:` `test:` | 其它 | 不触发发布 |
+
+不熟格式可用交互式生成:`uvx --from commitizen cz commit`
